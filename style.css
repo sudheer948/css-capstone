@@ -1,0 +1,115 @@
+        /* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --primary: #0d6efd;
+  --text: #0f1724;
+  --muted: #475569;
+  --radius: 12px;
+  --space: 16px;
+}
+
+/* ===== RESET / BASE ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  padding: var(--space);
+  border-radius: var(--radius);
+}
+
+.nav__link {
+  margin-left: 12px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.nav__link--cta {
+  background: var(--primary);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.card {
+  background: var(--surface);
+  padding: var(--space);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  margin-top: 20px;
+}
+
+.card__title {
+  margin-top: 0;
+}
+
+.form {
+  margin-top: 20px;
+}
+
+.form__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  margin-top: 6px;
+}
+
+.form__button {
+  margin-top: 12px;
+  min-height: 48px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: grid;
+  place-items: center;
+}
+
+.modal__content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.fade-in {
+  animation: fade 400ms ease forwards;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
